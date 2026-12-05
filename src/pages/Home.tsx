@@ -218,9 +218,10 @@ const Home = () => {
     setActiveSlide((prev) => (prev + 1) % slides.length);
   };
 
-  const [activeProduct, setActiveProduct] = useState(2);
+  const [activeProduct, setActiveProduct] = useState(0);
 
   const products = [
+    "/images/products/product-8.jpg", // Mom's Love Tender Coconut Water (new)
     "/images/products/product-1.webp",
     "/images/products/product-2.webp",
     "/images/products/product-3.webp",
@@ -529,7 +530,11 @@ const Home = () => {
                       loading="lazy"
                       decoding="async"
                       draggable={false}
-                      className="h-full w-full cursor-pointer select-none object-contain"
+                      className={`h-full w-full cursor-pointer select-none object-contain ${
+                        image.endsWith("product-8.jpg")
+                          ? "rounded-xl shadow-xl"
+                          : ""
+                      }`}
                     />
                   </div>
                 );
