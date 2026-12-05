@@ -15,7 +15,7 @@ const loop = [...half, ...half];
 
 const PartnersMarquee = () => (
   <div className="mt-20">
-    <p className="text-center text-[11px] font-bold uppercase tracking-[0.32em] text-brand-dark/45">
+    <p className="text-center text-[11px] font-bold uppercase tracking-[0.32em] text-brand-red">
       Our Retail Partners
     </p>
 
