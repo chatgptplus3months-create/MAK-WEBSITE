@@ -35,3 +35,26 @@
 .animate-brand-scroll {
   animation: brandScroll 22s linear infinite;
 }
+
+@keyframes partnerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-partner-scroll {
+  animation: partnerScroll 60s linear infinite;
+}
+
+.partner-marquee:hover .animate-partner-scroll {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-partner-scroll {
+    animation-duration: 180s;
+  }
+}

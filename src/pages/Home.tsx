@@ -1,3 +1,4 @@
+import PartnersMarquee from "../components/PartnersMarquee";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -587,6 +588,8 @@ const Home = () => {
               </div>
             ))}
           </div>
+
+          <PartnersMarquee />
         </div>
       </section>
     </div>
