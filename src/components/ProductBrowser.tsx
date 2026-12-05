@@ -11,7 +11,6 @@ const allGlobs = {
   },
   home: {
     bakhoor:  import.meta.glob("../assets/products/home-ambience/bakhoor/*.{png,jpg,jpeg,webp,avif}"),
-    kovai:    import.meta.glob("../assets/products/home-ambience/kovai/*.{png,jpg,jpeg,webp,avif,pdf}"),
   },
   fragrance: {
     odora:    import.meta.glob("../assets/products/home-ambience/odora/*.{png,jpg,jpeg,webp,avif}"),
@@ -31,7 +30,7 @@ const allGlobs = {
 
 const allLabels = {
   food:      { bodhini: "Bodhini", moms: "Mom's Love Pack", najwa: "Najwa Dates", himalayan: "Himalayan Pink Salt" },
-  home:      { bakhoor: "Bakhoor", kovai: "Kovi" },
+  home:      { bakhoor: "Bakhoor" },
   fragrance: { odora: "Odora" },
   kitchen:   { moms: "Mom's Pack", royal: "Royal Pack" },
   household: { superware: "Superware", kula: "Kula", atlas: "Atlas", glacial: "Glacial", stahl: "Stahl" },
