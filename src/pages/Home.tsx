@@ -9,6 +9,8 @@ import {
   Globe,
   ShieldCheck,
   Truck,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -28,6 +30,22 @@ const Home = () => {
 
   const slides = useMemo(
     () => [
+      {
+        image: "/videos/moms-love-poster.jpg",
+        video: "/videos/moms-love-coconut.mp4",
+        eyebrow: "New in Oman",
+        title: (
+          <>
+            Mom&apos;s Love{" "}
+            <span className="text-brand-red">Tender Coconut Water</span>
+          </>
+        ),
+        description:
+          "100% natural, naturally hydrating, with zero added sugar and no chemical preservatives. Now available in 200 ml and 1 L bottles at leading stores across Oman.",
+        ctaLabel: "View Product",
+        primaryCta: "/brands",
+        secondaryCta: "/contact",
+      },
       {
         image: "/images/hero/1.jpg",
         eyebrow: "Trusted FMCG distribution across Oman",
@@ -94,13 +112,31 @@ const Home = () => {
 
   const [activeSlide, setActiveSlide] = useState(0);
 
+  const [muted, setMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const isVideoSlide = Boolean(slides[activeSlide].video);
+
   useEffect(() => {
+    // The video slide advances when the video ends, so no timer for it.
+    if (isVideoSlide) return;
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [slides.length]);
+  }, [slides.length, activeSlide, isVideoSlide]);
+
+  // If the browser blocks autoplay (e.g. low-power mode), don't get stuck.
+  useEffect(() => {
+    if (!isVideoSlide) return;
+    const fallback = setTimeout(() => {
+      const v = videoRef.current;
+      if (!v || v.paused) {
+        setActiveSlide((prev) => (prev + 1) % slides.length);
+      }
+    }, 4000);
+    return () => clearTimeout(fallback);
+  }, [isVideoSlide, slides.length]);
 
   useEffect(() => {
     const tl = gsap.timeline();
@@ -201,15 +237,32 @@ const Home = () => {
               decoding="async"
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
                 index === activeSlide ? "opacity-100" : "opacity-0"
-              }`}
+              } ${slides[index].video ? "scale-110 blur-2xl" : ""}`}
             />
           ))}
+
+          {isVideoSlide && (
+            <div className="absolute inset-0 overflow-hidden xl:z-[5] xl:inset-auto xl:right-24 xl:top-1/2 xl:h-[72vh] xl:-translate-y-1/2 xl:aspect-[9/16] xl:rounded-xl xl:shadow-2xl 2xl:right-40">
+              <video
+                key={slides[activeSlide].video}
+                ref={videoRef}
+                src={slides[activeSlide].video}
+                poster={slides[activeSlide].image}
+                autoPlay
+                muted={muted}
+                playsInline
+                preload="auto"
+                onEnded={goNext}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
           <div className="absolute inset-0 bg-black/40" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/15" />
         </div>
 
         <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-28 pb-16">
-          <div className="max-w-3xl">
+          <div className={isVideoSlide ? "max-w-3xl xl:max-w-xl" : "max-w-3xl"}>
             <p
               ref={subtitleRef}
               className="mb-5 text-[11px] font-bold uppercase tracking-[0.38em] text-brand-red md:text-xs"
@@ -219,7 +272,9 @@ const Home = () => {
 
             <h1
               ref={titleRef}
-              className="max-w-3xl text-4xl font-extrabold leading-[1.02] tracking-tight text-white md:text-6xl xl:text-7xl"
+              className={`max-w-3xl text-4xl font-extrabold leading-[1.02] tracking-tight text-white md:text-6xl ${
+                isVideoSlide ? "xl:text-6xl" : "xl:text-7xl"
+              }`}
             >
               {slides[activeSlide].title}
             </h1>
@@ -264,6 +319,17 @@ const Home = () => {
             </div>
           </div>
         </div>
+
+        {isVideoSlide && (
+          <button
+            onClick={() => setMuted((m) => !m)}
+            className="absolute bottom-6 right-6 z-20 flex items-center gap-2 rounded-full border border-white/25 bg-black/40 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition hover:bg-black/60 xl:bottom-[calc(50%-36vh+1rem)] xl:right-28 2xl:right-44"
+            aria-label={muted ? "Unmute video" : "Mute video"}
+          >
+            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            {muted ? "Sound on" : "Mute"}
+          </button>
+        )}
 
         <button
           onClick={goPrev}
