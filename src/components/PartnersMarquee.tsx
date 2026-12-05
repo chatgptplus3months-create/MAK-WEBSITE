@@ -1,12 +1,16 @@
 const partners = [
+  { name: "Lulu Hypermarket", logo: "/partners/lulu.png" },
   { name: "Fathima", logo: "/partners/fathima.png" },
   { name: "MS Max", logo: "/partners/ms-max.png" },
+  { name: "Makkah", logo: "/partners/makkah.png" },
+  { name: "SPAR", logo: "/partners/spar.png" },
+  { name: "Alfouz", logo: "/partners/alfouz.png" },
+  { name: "Al Meera", logo: "/partners/al-meera.png" },
+  { name: "Noor Shopping", logo: "/partners/noor-shopping.png" },
   { name: "Saihooth International", logo: "/partners/saihooth.png" },
   { name: "Mark & Save", logo: "/partners/mark-and-save.png" },
   { name: "Almandoos", logo: "/partners/almandoos.png" },
   { name: "Souq Sohar", logo: "/partners/souq.png" },
-  { name: "Noor Shopping", logo: "/partners/noor-shopping.png" },
-  { name: "Al Meera", logo: "/partners/al-meera.png" },
 ];
 
 // Two identical halves so the -50% scroll loops without a visible jump.
