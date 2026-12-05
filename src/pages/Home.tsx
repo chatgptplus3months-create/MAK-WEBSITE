@@ -166,36 +166,49 @@ const Home = () => {
         "-=0.2",
       );
 
-    gsap.utils.toArray(".reveal").forEach((elem: any) => {
-      gsap.fromTo(
-        elem,
-        { y: 36, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: elem,
-            start: "top 84%",
+    return () => {
+      tl.kill();
+    };
+  }, [activeSlide]);
+
+  // Scroll-based animations run ONCE. (They used to re-run on every hero slide
+  // change, which made the whole page jump/bounce every few seconds.)
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".reveal").forEach((elem) => {
+        gsap.fromTo(
+          elem,
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: elem,
+              start: "top 84%",
+              once: true,
+            },
           },
-        },
-      );
+        );
+      });
+
+      if (overviewSectionRef.current && overviewImageRef.current) {
+        gsap.to(overviewImageRef.current, {
+          yPercent: 8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: overviewSectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1,
+          },
+        });
+      }
     });
 
-    if (overviewSectionRef.current && overviewImageRef.current) {
-      gsap.to(overviewImageRef.current, {
-        yPercent: 8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: overviewSectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
-    }
-  }, [activeSlide]);
+    return () => ctx.revert();
+  }, []);
 
   const goPrev = () => {
     setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
@@ -486,35 +499,37 @@ const Home = () => {
           </div>
 
           <div className="relative mx-auto max-w-6xl">
-            <div className="flex items-end justify-center gap-3 md:gap-6">
+            {/* Fixed-size stage: items only move with transform/opacity, so
+                nothing reflows and the page never jumps. */}
+            <div className="relative mx-auto h-56 md:h-80">
               {products.map((image, index) => {
-                const offset = index - activeProduct;
-                const absOffset = Math.abs(offset);
-
-                let styles =
-                  "h-28 md:h-40 opacity-30 scale-75 blur-[1px] z-0 hidden sm:block";
-                if (absOffset === 2) {
-                  styles = "h-32 md:h-44 opacity-40 scale-85 z-0 hidden lg:block";
-                }
-                if (absOffset === 1) {
-                  styles = "h-40 md:h-56 opacity-70 scale-95 z-10";
-                }
-                if (offset === 0) {
-                  styles = "h-56 md:h-80 opacity-100 scale-110 z-20";
-                }
+                const n = products.length;
+                const half = Math.floor(n / 2);
+                const d = ((index - activeProduct + n + half) % n) - half;
+                const abs = Math.abs(d);
+                const scale = abs === 0 ? 1.05 : abs === 1 ? 0.75 : 0.58;
+                const opacity = abs === 0 ? 1 : abs === 1 ? 0.75 : abs === 2 ? 0.4 : 0;
 
                 return (
                   <div
                     key={index}
-                    className={`transition-all duration-500 ease-in-out flex items-end justify-center ${styles}`}
                     onClick={() => setActiveProduct(index)}
+                    className="absolute bottom-0 left-1/2 flex h-48 w-[150px] items-end justify-center transition-[transform,opacity] duration-500 ease-in-out will-change-transform [--step:95px] sm:w-[200px] sm:[--step:165px] md:h-72 md:w-[270px] md:[--step:235px]"
+                    style={{
+                      transform: `translateX(calc(-50% + ${d} * var(--step))) scale(${scale})`,
+                      transformOrigin: "bottom center",
+                      opacity,
+                      zIndex: 10 - abs,
+                      pointerEvents: abs > 2 ? "none" : "auto",
+                    }}
                   >
                     <img
                       src={image}
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="max-h-full w-full max-w-[220px] object-contain cursor-pointer select-none sm:max-w-[260px] md:max-w-[320px]"
+                      draggable={false}
+                      className="h-full w-full cursor-pointer select-none object-contain"
                     />
                   </div>
                 );
