@@ -20,11 +20,11 @@ const PartnersMarquee = () => (
     </p>
 
     <div
-      className="partner-marquee relative mt-8 overflow-hidden border-y border-brand-dark/10 bg-white py-8"
+      className="partner-marquee relative mt-8 overflow-hidden py-6"
       aria-label="Our retail partners"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent md:w-32" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent md:w-32" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#f7f5f1] to-transparent md:w-32" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#f7f5f1] to-transparent md:w-32" />
 
       <div className="animate-partner-scroll flex w-max items-center">
         {loop.map((partner, index) => (
