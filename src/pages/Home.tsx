@@ -63,6 +63,21 @@ const Home = () => {
         secondaryCta: "/contact",
       },
       {
+        image: "/videos/moms-love-supermarket-poster.jpg",
+        video: "/videos/moms-love-supermarket.mp4",
+        eyebrow: "Mom's Love is on the shelves",
+        title: (
+          <>
+            No sugar. <span className="text-brand-red">No preservatives.</span>
+          </>
+        ),
+        description:
+          "Pure, refreshing Tender Coconut Water is now available at supermarkets across Oman, in 200 ml and 1 L bottles.",
+        ctaLabel: "View Product",
+        primaryCta: "/brands",
+        secondaryCta: "/contact",
+      },
+      {
         image: "/images/hero/2.jpg",
         eyebrow: "Household & Kitchen Essentials",
         title: (
@@ -137,7 +152,7 @@ const Home = () => {
       }
     }, 4000);
     return () => clearTimeout(fallback);
-  }, [isVideoSlide, slides.length]);
+  }, [isVideoSlide, activeSlide, slides.length]);
 
   useEffect(() => {
     const tl = gsap.timeline();
