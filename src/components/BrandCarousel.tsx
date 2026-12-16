@@ -6,7 +6,6 @@ const brands = [
   { name: "Mom's Pack", logo: "/images/moms-pack-logo.png" },
   { name: "Mom's Love Packs", logo: "/images/moms-love-packs.png" },
   { name: "Royal Pack", logo: "/logos/Royal Pack.jpeg" },
-  { name: "Odora", logo: "/logos/ChatGPT Image May 2, 2026, 08_58_31 AM.png" },
   { name: "Superware", logo: "/logos/Superware.png" },
   { name: "Glacial", logo: "/logos/Glacial.png" },
   { name: "Kula", logo: "/logos/Kula.png" },
