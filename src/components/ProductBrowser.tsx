@@ -6,6 +6,7 @@ const allGlobs = {
   food: {
     bodhini:  import.meta.glob("../assets/products/food/bodhini/*.{png,jpg,jpeg,webp,avif}"),
     moms:     import.meta.glob("../assets/products/food/moms-love-pack/*.{png,jpg,jpeg,webp,avif}"),
+    coconut:  import.meta.glob("../assets/products/food/moms-love-coconut-water/*.{png,jpg,jpeg,webp,avif}"),
     najwa:    import.meta.glob("../assets/products/food/najwa-dates/*.{png,jpg,jpeg,webp,avif}"),
     himalayan:import.meta.glob("../assets/products/food/himalayan-pink-salt/*.{png,jpg,jpeg,webp,avif}"),
   },
@@ -31,7 +32,7 @@ const allGlobs = {
 } as const;
 
 const allLabels = {
-  food:      { bodhini: "Bodhini", moms: "Mom's Love Pack", najwa: "Najwa Dates", himalayan: "Himalayan Pink Salt" },
+  food:      { bodhini: "Bodhini", moms: "Mom's Love Pack", coconut: "Mom's Love Tender Coconut Water", najwa: "Najwa Dates", himalayan: "Himalayan Pink Salt" },
   home:      { bakhoor: "Bakhoor" },
   kitchen:   { moms: "Mom's Pack", royal: "Royal Pack" },
   household: { superware: "Superware", kula: "Kula", atlas: "Atlas", glacial: "Glacial", stahl: "Stahl" },
