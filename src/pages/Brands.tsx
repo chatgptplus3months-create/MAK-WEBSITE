@@ -15,7 +15,7 @@ const Brands = () => {
           <p className="mb-4 text-sm uppercase tracking-widest">Portfolio</p>
 
           <h1 className="text-4xl font-bold md:text-6xl">
-            Brands We Support
+            Our Brands
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-white/80">
