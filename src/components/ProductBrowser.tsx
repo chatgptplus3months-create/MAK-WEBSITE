@@ -26,6 +26,11 @@ const allGlobs = {
     glacial:  import.meta.glob("../assets/products/house hold/glacial/*.{png,jpg,jpeg,webp,avif}"),
     stahl:    import.meta.glob("../assets/products/house hold/stahl/*.{png,jpg,jpeg,webp,avif}"),
   },
+  detergent: {
+    laundry:  import.meta.glob("../assets/products/moms-detergent/laundry-detergent/*.{png,jpg,jpeg,webp,avif}"),
+    softener: import.meta.glob("../assets/products/moms-detergent/fabric-softener/*.{png,jpg,jpeg,webp,avif}"),
+    abaya:    import.meta.glob("../assets/products/moms-detergent/abaya-shampoo/*.{png,jpg,jpeg,webp,avif}"),
+  },
 } as const;
 
 const allLabels = {
@@ -34,6 +39,7 @@ const allLabels = {
   fragrance: { odora: "Odora" },
   kitchen:   { moms: "Mom's Pack", royal: "Royal Pack" },
   household: { superware: "Superware", kula: "Kula", atlas: "Atlas", glacial: "Glacial", stahl: "Stahl" },
+  detergent: { laundry: "Laundry Detergent", softener: "Fabric Softener", abaya: "Abaya Shampoo" },
 };
 
 type MainTab = keyof typeof allGlobs;
@@ -109,6 +115,7 @@ const ProductBrowser = () => {
             { key: "fragrance", label: "Home Fragrance" },
             { key: "kitchen",   label: "Kitchen Essentials" },
             { key: "household", label: "Household Solutions" },
+            { key: "detergent", label: "Mom's Detergent" },
           ] as { key: MainTab; label: string }[]).map((tab) => (
             <button
               key={tab.key}
