@@ -20,7 +20,8 @@ const Brands = () => {
 
           <p className="mx-auto mt-6 max-w-2xl text-white/80">
             Current distribution brands include Bodhini Foods, King Coffee,
-            Mom&apos;s Pack, Najwa Dates and more.
+            Mom&apos;s Pack, Mom&apos;s Love Tender Coconut Water, Mom&apos;s
+            Detergent, Najwa Dates and more.
           </p>
         </div>
       </section>
