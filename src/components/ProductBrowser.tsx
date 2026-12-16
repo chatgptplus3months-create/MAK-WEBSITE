@@ -12,9 +12,6 @@ const allGlobs = {
   home: {
     bakhoor:  import.meta.glob("../assets/products/home-ambience/bakhoor/*.{png,jpg,jpeg,webp,avif}"),
   },
-  fragrance: {
-    odora:    import.meta.glob("../assets/products/home-ambience/odora/*.{png,jpg,jpeg,webp,avif}"),
-  },
   kitchen: {
     moms:     import.meta.glob("../assets/products/kitchen-essentials/Moms-pack/*.{png,jpg,jpeg,webp,avif}"),
     royal:    import.meta.glob("../assets/products/kitchen-essentials/Royal Pack/*.{png,jpg,jpeg,webp,avif}"),
@@ -36,7 +33,6 @@ const allGlobs = {
 const allLabels = {
   food:      { bodhini: "Bodhini", moms: "Mom's Love Pack", najwa: "Najwa Dates", himalayan: "Himalayan Pink Salt" },
   home:      { bakhoor: "Bakhoor" },
-  fragrance: { odora: "Odora" },
   kitchen:   { moms: "Mom's Pack", royal: "Royal Pack" },
   household: { superware: "Superware", kula: "Kula", atlas: "Atlas", glacial: "Glacial", stahl: "Stahl" },
   detergent: { laundry: "Laundry Detergent", softener: "Fabric Softener", abaya: "Abaya Shampoo" },
@@ -112,7 +108,6 @@ const ProductBrowser = () => {
           {([
             { key: "food",      label: "Authentic Food" },
             { key: "home",      label: "Home Ambience" },
-            { key: "fragrance", label: "Home Fragrance" },
             { key: "kitchen",   label: "Kitchen Essentials" },
             { key: "household", label: "Household Solutions" },
             { key: "detergent", label: "Mom's Detergent" },
