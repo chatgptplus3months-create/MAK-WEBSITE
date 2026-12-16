@@ -1,7 +1,6 @@
 
 const brands = [
   { name: "Bodhini", logo: "/logos/bodhini.jpeg" },
-  { name: "Kovi Care", logo: "/images/brands/kovicare.jpg" },
   { name: "Najwa Dates", logo: "/images/najwa-dates.png" },
   { name: "Mom's Pack", logo: "/images/moms-pack-logo.png" },
   { name: "Mom's Love Packs", logo: "/images/moms-love-packs.png" },
