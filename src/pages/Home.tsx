@@ -287,12 +287,25 @@ const Home = () => {
               />
             </div>
           )}
+          {isVideoSlide && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute hidden xl:z-[4] xl:block xl:right-[calc(6rem+40.5vh+2.5rem)] xl:top-1/2 xl:h-[52vh] xl:-translate-y-1/2 2xl:right-[calc(10rem+40.5vh+4rem)]"
+            >
+              <div className="absolute left-1/2 top-1/2 h-[135%] w-[230%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(163,230,53,0.38),rgba(132,204,22,0.14)_55%,transparent_78%)]" />
+              <img
+                src="/images/hero/coconut-bottles.webp"
+                alt=""
+                className="relative h-full w-auto drop-shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
+              />
+            </div>
+          )}
           <div className="absolute inset-0 bg-black/40" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/15" />
         </div>
 
         <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-28 pb-16">
-          <div className={isVideoSlide ? "max-w-3xl xl:max-w-xl" : "max-w-3xl"}>
+          <div className={isVideoSlide ? "max-w-3xl xl:max-w-md 2xl:max-w-xl" : "max-w-3xl"}>
             <p
               ref={subtitleRef}
               className="mb-5 text-[11px] font-bold uppercase tracking-[0.38em] text-brand-red md:text-xs"
