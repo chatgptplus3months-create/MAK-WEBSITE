@@ -1,5 +1,5 @@
 import React from 'react';
-import brandCover from '../assets/brands/brandcoverimg.png';
+import brandCover from '../assets/brands/brandcoverimg.jpg';
 import ProductBrowser from '../components/ProductBrowser';
 
 const Brands = () => {
